@@ -1,0 +1,92 @@
+{
+  "info": {
+    "name": "Bangla OCR → Word API",
+    "_postman_id": "bangla-ocr-collection",
+    "description": "Upload question paper images → get .docx Word files",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/",
+        "description": "Check if the server is running"
+      }
+    },
+    {
+      "name": "2. OCR Single Image → Word",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/ocr/single",
+        "description": "Upload one question paper image. Get back the path to a .docx file.\n\nHow to use:\n1. Select Body → form-data\n2. Add key: file  (type: File)\n3. Select your image\n4. Send",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "",
+              "description": "Upload your question paper image here (JPG, PNG, TIFF)"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Example Success Response",
+          "status": "200 OK",
+          "body": "{\n  \"status\": \"success\",\n  \"input_file\": \"question_paper.jpg\",\n  \"word_file\": \"generated_docs/question_paper_a1b2c3.docx\",\n  \"questions_found\": 10,\n  \"images_found\": 2,\n  \"download_url\": \"/ocr/download/question_paper_a1b2c3.docx\",\n  \"local_path\": \"generated_docs/question_paper_a1b2c3.docx\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "3. OCR Batch Images → Combined Word",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/ocr/batch",
+        "description": "Upload multiple images at once → get one combined .docx\n\nHow to use:\n1. Select Body → form-data\n2. Add key: files  (type: File) — select first image\n3. Add another key: files  (type: File) — select second image\n4. Repeat for all images\n5. Send",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "files",
+              "type": "file",
+              "src": "",
+              "description": "Image 1"
+            },
+            {
+              "key": "files",
+              "type": "file",
+              "src": "",
+              "description": "Image 2 (add more as needed)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Download Word File",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/ocr/download/YOUR_FILENAME.docx",
+        "description": "Download a generated Word file by filename.\nReplace YOUR_FILENAME.docx with the filename from the OCR response."
+      }
+    },
+    {
+      "name": "5. List All Generated Files",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/ocr/list",
+        "description": "See all Word files generated so far"
+      }
+    }
+  ]
+}
